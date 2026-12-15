@@ -27,3 +27,5 @@ Arcade Vault: plataforma para jugar online y competir por puntos. Spec-driven (R
 
 ## Skills 
 usa siempre /frontend-design para diseñar interfaz de usuario
+## Playwright
+Guarda los screenshots de Playwright en `.playwright-screenshots/` (usa `filename: ".playwright-screenshots/<nombre>.png"`). Borrar al terminar si son temporales.
