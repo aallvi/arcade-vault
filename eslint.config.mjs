@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Prototipo de referencia y tooling ajeno a la app.
+    "references/**",
+    ".github/**",
   ]),
 ]);
 

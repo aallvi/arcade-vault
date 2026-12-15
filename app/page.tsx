@@ -1,17 +1,18 @@
+import type { Metadata } from "next";
+import { Library } from "@/components/library";
+
+export const metadata: Metadata = { title: "Biblioteca · Arcade Vault" };
+
 export default function Home() {
   return (
-    <main className="av-main">
+    <div className="fade-in">
       <section className="av-hero">
-        <h1 className="flicker">Arcade Vault</h1>
-        <p className="sub">
-          INSERT COIN <span className="blink">_</span>
-        </p>
-        <div className="mt-8 flex justify-center gap-3">
-          <button className="btn lg pulse">Jugar</button>
-          <button className="btn magenta lg">Salón</button>
-          <button className="btn ghost lg">Ayuda</button>
+        <h1 className="flicker">ARCADE VAULT</h1>
+        <div className="sub">
+          INSERTA UNA MONEDA PARA JUGAR <span className="blink">_</span>
         </div>
       </section>
-    </main>
+      <Library />
+    </div>
   );
 }
