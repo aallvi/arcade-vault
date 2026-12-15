@@ -23,3 +23,7 @@ Arcade Vault: plataforma para jugar online y competir por puntos. Spec-driven (R
 ## Design reference
 
 `resources/resources/templates/` contiene prototipo UI (HTML + JSX + `styles.css`: auth, biblioteca, detalle, reproductor, salón, nav, data mock). Es referencia visual a portar a Next, no código de la app. `resources/__MACOSX` es basura.
+
+
+## Skills 
+usa siempre /frontend-design para diseñar interfaz de usuario
