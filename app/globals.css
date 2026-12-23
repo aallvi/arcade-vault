@@ -1305,3 +1305,11 @@ a { color: inherit; text-decoration: none; }
 .contact-form .btn:disabled { opacity: 0.6; cursor: wait; }
 .term-body .error { margin-top: 12px; color: var(--magenta); text-shadow: 0 0 6px rgba(255,0,110,0.45); font-weight: 700; white-space: pre-wrap; }
 .contact-error { margin-top: 14px; }
+
+/* juegos reales en el CRT */
+.game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}

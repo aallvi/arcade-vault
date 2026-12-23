@@ -1,27 +1,24 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useSyncExternalStore } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useSyncExternalStore,
+} from "react";
 
 export interface User {
   name: string;
-}
-
-export interface SavedScore {
-  game: string;
-  score: number;
-  name: string;
-  at: number;
 }
 
 interface SessionValue {
   user: User | null;
   login: (user: User | null) => void;
   signOut: () => void;
-  saveScore: (entry: Omit<SavedScore, "at">) => void;
 }
 
 const USER_KEY = "av_user";
-const SCORES_KEY = "av_scores";
 
 const listeners = new Set<() => void>();
 const subscribe = (cb: () => void) => {
@@ -67,16 +64,13 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
 
   const signOut = useCallback(() => login(null), [login]);
 
-  const saveScore = useCallback((entry: Omit<SavedScore, "at">) => {
-    try {
-      const all: SavedScore[] = JSON.parse(localStorage.getItem(SCORES_KEY) || "[]");
-      all.push({ ...entry, at: Date.now() });
-      localStorage.setItem(SCORES_KEY, JSON.stringify(all));
-    } catch {}
-  }, []);
-
-  const value = useMemo(() => ({ user, login, signOut, saveScore }), [user, login, signOut, saveScore]);
-  return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
+  const value = useMemo(
+    () => ({ user, login, signOut }),
+    [user, login, signOut],
+  );
+  return (
+    <SessionContext.Provider value={value}>{children}</SessionContext.Provider>
+  );
 }
 
 export function useSession() {
